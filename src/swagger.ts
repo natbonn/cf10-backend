@@ -1,7 +1,7 @@
 import swaggerJSDoc from 'swagger-jsdoc';
 import SwaggerUi from 'swagger-ui-express';
 import mongooseToSwagger from 'mongoose-to-swagger';
-import {Express} from 'express';
+import { Express } from 'express';
 import Role from './models/role.model';
 import User from './models/user.model';
 
@@ -11,7 +11,7 @@ const options: swaggerJSDoc.Options = {
         info: {
             title: "Users Backend API",
             version: "1.0.0",
-            desscription: "API for users, roles, authentication"
+            description: "API for users, roles, authentication"
         },
         servers: [
             {
@@ -19,7 +19,7 @@ const options: swaggerJSDoc.Options = {
                 description: "Local Server"
             },
             {
-                url: "https://cf10-backend-2pcx.onrender.com/api",
+                url: "https://xxxxx.xxx.com",
                 description: "Render Server"
             }
         ],
@@ -36,9 +36,9 @@ const options: swaggerJSDoc.Options = {
                 Role: mongooseToSwagger(Role)
             }
         },
-        security: [{bearerAuth: []}]
+        security: [{ bearerAuth: [] }]
     },
-    apis: ['./src/routes/*.ts']
+    apis: ["./src/routes/*.ts"]
 };
 
 export const swaggerSpec = swaggerJSDoc(options);
