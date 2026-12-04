@@ -20,7 +20,9 @@ export const createUserSchema = z.object({
     lastname: z.string().optional(),
     email: z.email().optional(),
     address: addressSchema.optional(),
-    phone: phoneSchema.optional(),
+    // ήθελε αλλαγή, είχαμε .optional() που σημαίνει ότι είναι object, ενώ θέλουμε array
+    phone: z.array(phoneSchema.optional()),
+    // phone: phoneSchema.optional(),
     roles: z.array(z.string()).optional()
 });
 
